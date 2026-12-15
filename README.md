@@ -37,13 +37,13 @@ For the latest WIP build here: [Rolling Release](https://github.com/SabreTools/N
     -d, --development        Enable using development keys, if available
     -f, --force              Force operation by avoiding sanity checks
     --hash                   Output size and hashes to a companion file
+    -o, --overwrite          Overwrite input files instead of creating new ones
 
     <path> can be any file or folder that contains uncompressed items.
     More than one path can be specified at a time.
 
 ### Additional Notes
 
-- Input files are overwritten, even if they are only partially processed. You should make backups of the files you're working on if you're worried about this.
 - Mixed folders or inputs are also accepted, you can decrypt or encrypt multiple files, regardless of their type. This being said, you can only do encrypt _OR_ decrypt at one time.
 - Required files will automatically be searched for in the application runtime directory as well as `%HOME%/.config/ndecrypt`, also known as `%USERPROFILE%\.config\ndecrypt` on Windows.
 
