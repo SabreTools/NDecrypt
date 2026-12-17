@@ -3,7 +3,9 @@ using System.IO;
 using System.Text;
 using SabreTools.Hashing;
 using SabreTools.Matching;
+#if NETFRAMEWORK || NETSTANDARD2_0
 using SabreTools.Numerics.Extensions;
+#endif
 using SabreTools.Wrappers;
 
 namespace NDecrypt.Core
