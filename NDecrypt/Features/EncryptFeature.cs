@@ -23,9 +23,7 @@ namespace NDecrypt.Features
             Add(DevelopmentFlag);
             Add(ForceFlag);
             Add(HashFlag);
-
-            // TODO: Include this when enabled
-            // Add(OverwriteFlag);
+            Add(OverwriteFlag);
         }
 
         /// <inheritdoc/>
