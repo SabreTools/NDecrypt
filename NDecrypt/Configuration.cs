@@ -1,8 +1,17 @@
 using System.IO;
-using Newtonsoft.Json;
+#if NET462_OR_GREATER || NETCOREAPP || NETSTANDARD2_0_OR_GREATER
+using System.Text.Json;
+using System.Text.Json.Serialization;
+#endif
 
 namespace NDecrypt
 {
+#if NET462_OR_GREATER || NETCOREAPP || NETSTANDARD2_0_OR_GREATER
+    [JsonSerializable(typeof(Configuration))]
+    [JsonSourceGenerationOptions(IncludeFields = true, WriteIndented = true)]
+    internal partial class ConfigurationContext : JsonSerializerContext { }
+#endif
+
     internal class Configuration
     {
         #region DS-Specific Fields
@@ -78,7 +87,11 @@ namespace NDecrypt
             try
             {
                 string contents = File.ReadAllText(path);
-                return JsonConvert.DeserializeObject<Configuration?>(contents);
+#if NET20 || NET35 || NET40 || NET452
+                return Newtonsoft.Json.JsonConvert.DeserializeObject<Configuration?>(contents);
+#else
+                return JsonSerializer.Deserialize(contents, ConfigurationContext.Default.Configuration);
+#endif
             }
             catch
             {
